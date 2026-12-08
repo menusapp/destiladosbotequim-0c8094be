@@ -241,3 +241,41 @@ Em qualquer etapa o corretor pode responder **"mando depois"**. A etapa fica pen
 - A garantia escolhida pode ser trocada depois ("mudar garantia para seguro-fiança"). Os dados da anterior ficam guardados até o envio, sem ir para os sistemas.
 - Sem lembrete automático incômodo: um aviso por dia, no máximo, sobre os processos com etapas pendentes, e só se o corretor ligar essa opção.
 - Teste de conversa: o roteiro inteiro com cada uma das 4 garantias, uma etapa "mando depois" retomada no fim e um documento fora de ordem.
+
+### 6.7 Depois do resumo: aprovação pelo administrador (contas de imobiliária)
+Esta seção usa a aprovação por WhatsApp que já existe (`SPEC-CARGOS-CONVERSA-CONTRATOS.md`, seção 6: aprovador verificado com ATIVAR, código curto, SIM/NÃO lido por código, desfazer, lembretes) e muda o que acontece antes e depois dela.
+
+**Vale para contas de imobiliária.** Autônomo continua como hoje: ele mesmo gera e recebe o contrato.
+
+1. **O corretor termina o roteiro** (proprietário por último) e escolhe "1. Enviar" no resumo.
+   - O sistema valida tudo por código: obrigatórios, garantia, checklist do fiador, CPF/CNPJ.
+   - **O corretor não recebe o contrato.** Recebe só: "✅ Processo BB-12 concluído, analisado e enviado ao administrador para aprovação. Aviso quando ele responder." No painel, o processo aparece como `EM_APROVACAO`.
+2. **O aprovador da imobiliária** (o número cadastrado como administrador/aprovador da conta, verificado) recebe no WhatsApp o resumo do contrato com o código curto. O resumo traz:
+   - imóvel (código, endereço, aluguel, condomínio, IPTU);
+   - locatário(s) e fiador(es), com **nome completo, CPF/CNPJ completo, data de nascimento e renda informada**, que é o necessário para a **consulta de crédito**. Só o aprovador vê o CPF inteiro; em qualquer outro lugar e nos logs ele continua mascarado;
+   - garantia e os dados dela;
+   - prazo, início, vencimento e reajuste;
+   - proprietário;
+   - o corretor que fez e o link do processo no painel, com os documentos.
+   - Termina com: "Faça a consulta de crédito e responda **SIM** para aprovar ou **NÃO** com o motivo."
+3. **Aprovado (SIM):**
+   - o sistema **gera o contrato automaticamente** (minuta pelo modelo da conta, por código, como já existe) e **envia o PDF ao aprovador** no WhatsApp, com o link no painel;
+   - **só depois da aprovação** o processo vai para os sistemas integrados (Superlógica como contrato **Pendente**; os outros conforme o manifesto);
+   - o corretor recebe só o aviso: "✅ Processo BB-12 aprovado pelo administrador", sem o arquivo do contrato;
+   - status `APROVADO` → `CONTRATO`.
+4. **Recusado (NÃO):**
+   - se veio sem motivo, o assistente pergunta ao aprovador: "Qual o motivo da recusa? (o corretor vai receber)". Sem motivo depois de 2 horas, vai "motivo não informado";
+   - o corretor recebe o **resumo do processo e o motivo**: "❌ Processo BB-12 recusado pelo administrador. Motivo: … O que fazer? 1. Corrigir e reenviar  2. Começar outro processo  3. Arquivar";
+   - **1. Corrigir e reenviar:** reabre o processo com todos os dados e permite trocar a garantia, trocar o fiador, incluir outro locatário ou mudar valores, voltando à etapa escolhida do roteiro 6.6. Ao reenviar, vai de novo para o aprovador, com um **novo código** e a lista do que mudou desde a recusa;
+   - **2. Começar outro:** novo processo para o mesmo imóvel, que pode reaproveitar as pessoas já cadastradas;
+   - status `REPROVADO`, com o histórico de cada tentativa (motivo, data, o que mudou).
+5. **Permissões:**
+   - na conta de imobiliária, o arquivo do contrato fica visível só para dono, gerente e aprovador;
+   - o corretor vê o status e o histórico, mas não baixa o contrato. O dono pode liberar isso na matriz de permissões, mas o padrão é bloqueado.
+6. **Sem aprovador verificado:** "Enviar" fica bloqueado, com a mensagem ao corretor: "Sua imobiliária ainda não ativou o aprovador. Avise o administrador." Avise também o dono no painel.
+7. **Testes:**
+   - fluxo completo com a Evolution falsa: corretor envia → aprovador recebe o resumo com o CPF completo → SIM → contrato gerado e enviado só ao aprovador → envio à Superlógica falsa como Pendente → corretor avisado sem arquivo;
+   - NÃO sem motivo → pergunta o motivo → corretor recebe o resumo e o motivo → corrigir e reenviar com novo código e lista de mudanças;
+   - corretor tentando baixar o contrato (bloqueado);
+   - conta sem aprovador;
+   - conta de autônomo (fluxo antigo).
