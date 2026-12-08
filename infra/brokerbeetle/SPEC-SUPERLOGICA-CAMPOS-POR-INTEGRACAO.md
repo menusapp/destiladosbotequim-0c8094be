@@ -81,7 +81,7 @@ Conta sem integração: segue como hoje, com os campos do BrokerBeetle.
 - **Mínimo obrigatório** (PDF p. 2–3):
   - imóvel; tipo do contrato (padrão Residencial);
   - pelo menos 1 locatário (com 2 ou mais: fração somando 100 e o principal);
-  - tipo de garantia (pode ser "Não possui"), mais os dados dela: fiador/caucionante cadastrado, ou valor para caução, seguro-fiança, título, cessão e conta garantia;
+  - tipo de garantia (**sempre obrigatória no BrokerBeetle: a opção "Não possui" nunca é oferecida nem enviada**), mais os dados dela: fiador/caucionante cadastrado, ou valor para caução, seguro-fiança, título, cessão e conta garantia;
   - início; prazo em meses ou data de fim; aluguel; dia de vencimento;
   - índice de reajuste (IGPM, IPCA, INPC, INCC ou Padrão); taxa de administração; dias para o repasse (padrão 3);
   - situação.
@@ -159,7 +159,7 @@ Para todo campo de escolha, a IA mostra as opções numeradas do manifesto, e o 
 
 Exemplo:
 > Qual a garantia?
-> 1. Fiador  2. Caução  3. Seguro-fiança  4. Título de capitalização  5. Caucionante  6. Cessão fiduciária  7. Conta garantia  8. Sem garantia
+> 1. Fiador  2. Caução  3. Seguro-fiança  4. Título de capitalização  5. Caucionante  6. Cessão fiduciária  7. Conta garantia
 
 - **Só aparecem as opções válidas para as integrações da conta.** Se a conta não tem Superlógica, aparecem só as do BrokerBeetle.
 - A escolha **abre as perguntas da condicional.** Por exemplo, Fiador → pedir os documentos e dados do fiador; Seguro-fiança → seguradora, apólice, vigência e valor.
@@ -216,7 +216,7 @@ Em qualquer etapa o corretor pode responder **"mando depois"**. A etapa fica pen
    - Pergunta se há outro locatário (1. Sim 2. Não). Se houver, repete a etapa para ele e depois pergunta o principal e a porcentagem de cada um.
 2. **Garantia: escolha com opções.**
    > Qual vai ser a garantia?
-   > 1. Fiador  2. Seguro-fiança  3. Caução  4. Título de capitalização  5. Sem garantia
+   > 1. Fiador  2. Seguro-fiança  3. Caução  4. Título de capitalização
 
    Aparecem só as opções aceitas pelas integrações da conta. Com a Superlógica, entram também "Caucionante", "Cessão fiduciária" e "Conta garantia", depois das principais.
    - **Fiador → é a única garantia que exige documentos.** "Mande os documentos do fiador (RG ou CNH, comprovante de renda e de residência e a matrícula do imóvel dele)." Lê, preenche e pergunta o que faltar.
@@ -225,7 +225,7 @@ Em qualquer etapa o corretor pode responder **"mando depois"**. A etapa fica pen
    - **Seguro-fiança → sem documentos obrigatórios.** Pergunta seguradora, número da apólice, início e fim da vigência, valor e parcelas. Se o corretor mandar a apólice, a IA lê e só confirma.
    - **Caução → sem documentos obrigatórios.** Pergunta o tipo (dinheiro, veículo, imóvel, carta-fiança, outro), o valor, quem guarda (imobiliária ou proprietário) e a vigência. Comprovante opcional.
    - **Título de capitalização → sem documentos obrigatórios.** Pergunta número, valor, vigência e emissora. Comprovante opcional.
-   - **Sem garantia →** segue direto.
+   - **Não existe opção "sem garantia"**: o processo não avança sem uma garantia escolhida. Se o corretor disser "sem garantia", a IA responde que toda locação precisa de uma e mostra as opções de novo.
 3. **Dados do contrato.** Pergunta em grupos de até 3, com padrões marcados:
    - início, prazo (padrão 30 meses), aluguel (vem do imóvel; pede confirmação);
    - dia de vencimento, índice de reajuste (opções), condomínio e IPTU (já vêm do imóvel);
@@ -240,4 +240,4 @@ Em qualquer etapa o corretor pode responder **"mando depois"**. A etapa fica pen
 - **Documento fora de ordem** (o RG do fiador chega na etapa do locatário, por exemplo): a IA identifica pelo conteúdo e pela legenda, guarda na pessoa e no papel certos e avisa ("Esse parece ser do fiador, guardei para a etapa da garantia"). Na dúvida, pergunta de quem é, com opções (6.3).
 - A garantia escolhida pode ser trocada depois ("mudar garantia para seguro-fiança"). Os dados da anterior ficam guardados até o envio, sem ir para os sistemas.
 - Sem lembrete automático incômodo: um aviso por dia, no máximo, sobre os processos com etapas pendentes, e só se o corretor ligar essa opção.
-- Teste de conversa: o roteiro inteiro com cada uma das 5 garantias, uma etapa "mando depois" retomada no fim e um documento fora de ordem.
+- Teste de conversa: o roteiro inteiro com cada uma das 4 garantias, uma etapa "mando depois" retomada no fim e um documento fora de ordem.
