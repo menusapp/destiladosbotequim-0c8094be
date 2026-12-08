@@ -214,10 +214,7 @@ Em qualquer etapa o corretor pode responder **"mando depois"**. A etapa fica pen
 1. **Locatário(s).** "Mande os documentos do locatário (RG ou CNH, comprovante de renda e de residência). Pode mandar tudo de uma vez e dizer *pronto*."
    - Lê, preenche e pergunta o que faltar (estado civil, profissão etc.).
    - Pergunta se há outro locatário (1. Sim 2. Não). Se houver, repete a etapa para ele e depois pergunta o principal e a porcentagem de cada um.
-2. **Proprietário.**
-   - Se o imóvel já tem proprietário com os dados completos, mostra e pede confirmação (1. Está certo 2. Corrigir).
-   - Se não tem: "Mande os documentos do proprietário" (RG/CNH ou cartão CNPJ, mais os dados para o repasse: banco ou Pix).
-3. **Garantia: escolha com opções.**
+2. **Garantia: escolha com opções.**
    > Qual vai ser a garantia?
    > 1. Fiador  2. Seguro-fiança  3. Caução  4. Título de capitalização  5. Sem garantia
 
@@ -229,12 +226,15 @@ Em qualquer etapa o corretor pode responder **"mando depois"**. A etapa fica pen
    - **Caução → sem documentos obrigatórios.** Pergunta o tipo (dinheiro, veículo, imóvel, carta-fiança, outro), o valor, quem guarda (imobiliária ou proprietário) e a vigência. Comprovante opcional.
    - **Título de capitalização → sem documentos obrigatórios.** Pergunta número, valor, vigência e emissora. Comprovante opcional.
    - **Sem garantia →** segue direto.
-4. **Dados do contrato.** Pergunta em grupos de até 3, com padrões marcados:
+3. **Dados do contrato.** Pergunta em grupos de até 3, com padrões marcados:
    - início, prazo (padrão 30 meses), aluguel (vem do imóvel; pede confirmação);
    - dia de vencimento, índice de reajuste (opções), condomínio e IPTU (já vêm do imóvel);
    - e os campos que as integrações exigirem.
    - Se a proposta ou ficha já foi enviada, a maior parte vem dela, e a IA só confirma.
-5. **Resumo e envio.** Mostra o resumo por parte (locatário, proprietário, garantia, contrato), o que está pendente ("mando depois") e o que vai para cada sistema. Pergunta: "1. Enviar  2. Corrigir algo  3. Salvar e continuar depois".
+4. **Proprietário (por último).**
+   - Se o imóvel já tem proprietário com os dados completos, mostra e pede confirmação (1. Está certo 2. Corrigir).
+   - Se não tem: "Mande os documentos do proprietário" (RG/CNH ou cartão CNPJ, mais os dados para o repasse: banco ou Pix).
+5. **Resumo e envio.** Mostra o resumo por parte (locatário, garantia, contrato, proprietário), o que está pendente ("mando depois") e o que vai para cada sistema. Pergunta: "1. Enviar  2. Corrigir algo  3. Salvar e continuar depois".
 
 **Regras da etapa:**
 - **Documento fora de ordem** (o RG do fiador chega na etapa do locatário, por exemplo): a IA identifica pelo conteúdo e pela legenda, guarda na pessoa e no papel certos e avisa ("Esse parece ser do fiador, guardei para a etapa da garantia"). Na dúvida, pergunta de quem é, com opções (6.3).
