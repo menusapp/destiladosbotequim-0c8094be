@@ -130,3 +130,73 @@ Conta sem integração: segue como hoje, com os campos do BrokerBeetle.
   - condicionais de garantia, de 2 locatários e de PJ.
 - Pipeline com documentos sintéticos (nada de documento real): RG fictício, holerite fictício, proposta fictícia. A IA deve preencher exatamente os campos que a Superlógica pede e perguntar só o que falta.
 - Lote pequeno com a IA real para medir custo e acerto.
+
+## 6. Como a IA conduz o cadastro (vale para imóvel, lead e processo/contrato)
+
+### 6.1 Ciclo único, sempre o mesmo
+1. **Monta:** pega a lista de campos (`requiredFieldsFor`) e preenche com o que já existe no cadastro, na conversa e nos documentos.
+2. **Encaixa:** cada documento ou resposta nova é lido, e o que servir entra nos campos vazios.
+   - Os campos e documentos ficam ligados à pessoa certa pelo CPF/CNPJ e pelo nome.
+   - Divergência vira pergunta.
+3. **Pergunta:** o que faltar é perguntado, **agrupado** em até 3 por mensagem. Os obrigatórios vêm primeiro; os opcionais, no fim, com "pular".
+4. **Inclui:** a resposta do corretor entra nos campos, em texto, áudio ou documento, e o ciclo volta ao passo 2.
+5. **Fecha:** com os obrigatórios completos, mostra o resumo, com o que vai para cada sistema e o que é opcional e ficou vazio, e pede "envia?".
+
+Estado salvo no banco a cada passo. O corretor pode parar e voltar horas depois ("continuar o processo BB-12"), sem perder nada.
+
+### 6.2 Escolhas do corretor (listas): perguntar com opções numeradas
+Para todo campo de escolha, a IA mostra as opções numeradas do manifesto, e o corretor responde com o número, o nome ou do jeito dele (texto ou áudio). Isso vale para:
+- tipo de garantia;
+- tipo de contrato;
+- índice de reajuste;
+- forma de cobrança;
+- tipo de seguro;
+- estado civil;
+- vínculo de emprego;
+- forma de repasse;
+- tipo de imóvel;
+- e qualquer outra lista do manifesto.
+
+Exemplo:
+> Qual a garantia?
+> 1. Fiador  2. Caução  3. Seguro-fiança  4. Título de capitalização  5. Caucionante  6. Cessão fiduciária  7. Conta garantia  8. Sem garantia
+
+- **Só aparecem as opções válidas para as integrações da conta.** Se a conta não tem Superlógica, aparecem só as do BrokerBeetle.
+- A escolha **abre as perguntas da condicional.** Por exemplo, Fiador → pedir os documentos e dados do fiador; Seguro-fiança → seguradora, apólice, vigência e valor.
+- Se o documento já indicar a escolha (a apólice de seguro-fiança, por exemplo), a IA **sugere e pede confirmação** ("Vi uma apólice de seguro-fiança da Porto. A garantia é seguro-fiança? 1. Sim 2. Não").
+- Padrões da conta ou da conexão aparecem marcados ("Índice: 1. IGPM (padrão da imobiliária)…").
+
+### 6.3 Papel de cada pessoa (locatário, fiador, proprietário, cônjuge, caucionante)
+- Todo documento de pessoa é ligado a um **papel**. A IA deduz o papel pela conversa ("esse é o RG do fiador"), pela legenda da foto ou pela ordem do fluxo.
+  - Se não der para saber, pergunta com opções numeradas: "De quem é esse RG (Maria Souza)? 1. Locatário 2. Fiador 3. Proprietário 4. Cônjuge de… 5. Outro".
+- A mesma pessoa pode ter mais de um papel. O CPF é a chave: nunca cria duas pessoas com o mesmo CPF.
+- Com 2 ou mais locatários, pergunta o principal e a porcentagem de cada um (soma 100).
+- Estado civil casado ou união estável → pergunta se quer incluir o cônjuge, segundo a opção do checklist e a exigência do sistema integrado.
+
+### 6.4 Arquivos: parar as mensagens falsas de "não aceito"
+Hoje o assistente às vezes responde que não aceita o tipo de arquivo, e o mesmo arquivo entra certo logo depois. Isso tem de acabar.
+
+- **Ache a causa nos logs** e corrija. Hipóteses:
+  - mensagem de mídia chegando antes do download terminar;
+  - `mimetype` ausente ou genérico (`application/octet-stream`) em documento enviado como arquivo;
+  - legenda ou álbum processados como mensagens separadas;
+  - corrida entre o lote e a resposta;
+  - webhook duplicado.
+- **Regra:**
+  - aceitar sempre imagem (jpg/png/webp/heic), PDF, áudio e DOCX/texto;
+  - detectar o tipo pelo conteúdo (assinatura do arquivo) quando o `mimetype` vier vazio ou errado;
+  - tentar o download de novo (3 vezes, com espera) antes de concluir que falhou;
+  - nunca mandar erro por arquivo dentro de um lote: o lote responde **uma vez**, no fim;
+  - só dizer "não consigo ler esse arquivo" quando o tipo for de fato não suportado (vídeo, zip etc.) ou depois de esgotadas as tentativas. Nesse caso, dizer qual arquivo e o que fazer ("mande como foto ou PDF").
+- **Teste de regressão** com: álbum de fotos, PDF enviado como documento sem `mimetype`, imagem enviada como documento, lote de 10 arquivos, webhook duplicado e download lento. Nenhum desses casos pode gerar "não aceito".
+
+### 6.5 Testes de conversa (simulador + pipeline, IA real em lote pequeno)
+1. **Processo de locação completo**, com Superlógica ativa:
+   - o corretor manda RG e holerite do locatário, a proposta e os documentos do fiador misturados;
+   - a IA separa por pessoa e papel, pergunta a garantia com opções (a resposta é 1, Fiador), pergunta o que falta em grupos;
+   - o corretor responde metade por áudio;
+   - no fim, o resumo está completo e o envio vai como Pendente no servidor falso.
+2. **A mesma conversa numa conta sem integração:** só os campos do BrokerBeetle são pedidos.
+3. **Documento sem papel claro:** a IA pergunta de quem é, com opções.
+4. **Apólice de seguro-fiança enviada antes da pergunta da garantia:** a IA sugere seguro-fiança e pede confirmação.
+5. **Parar no meio e retomar 2 horas depois** sem perder nada.

@@ -24,6 +24,8 @@ Nada de WhatsApp real com clientes nem documentos reais.
 
 ## Ordem (um commit por parte)
 
+0. **Primeiro, o bug dos arquivos** (spec 6.4): ache a causa das mensagens "não aceito" falsas, corrija e crie o teste de regressão. Isso afeta o uso real hoje.
+
 1. **Pesquisa da API oficial da Superlógica Imobiliárias** (spec 3.1).
    - Relatório curto: base URL, autenticação, rotas, divergências com o PDF.
    - Se não houver documentação pública: o texto do e-mail ao suporte.
@@ -32,11 +34,14 @@ Nada de WhatsApp real com clientes nem documentos reais.
    - manifestos de Apresenta e Kenlo, sem mudar o comportamento deles;
    - `requiredFieldsFor` puro e testado;
    - campos internos novos, com os sensíveis cifrados.
-3. **IA guiada pelos campos:**
+3. **IA guiada pelos campos (spec 2 e 6):**
+   - o ciclo monta → encaixa → pergunta → inclui → fecha;
+   - escolhas com opções numeradas, que abrem as condicionais (garantia, tipo de contrato, reajuste…);
+   - papel de cada pessoa (locatário, fiador, proprietário, cônjuge);
    - extração da conversa, do áudio e dos documentos com o esquema montado pela lista;
-   - perguntas só do que falta;
    - resumo do que falta por sistema no WhatsApp e no painel;
-   - botão "Preencher com documentos".
+   - botão "Preencher com documentos";
+   - os 5 testes de conversa da seção 6.5.
 4. **Conector Superlógica:**
    - conexão e tela com o passo a passo do token;
    - padrões da conexão (filial, conta, agente, NF, DIMOB, entrega);
