@@ -200,3 +200,44 @@ Hoje o assistente às vezes responde que não aceita o tipo de arquivo, e o mesm
 3. **Documento sem papel claro:** a IA pergunta de quem é, com opções.
 4. **Apólice de seguro-fiança enviada antes da pergunta da garantia:** a IA sugere seguro-fiança e pede confirmação.
 5. **Parar no meio e retomar 2 horas depois** sem perder nada.
+
+### 6.6 Roteiro passo a passo do processo de locação (WhatsApp)
+O processo segue **etapas, uma de cada vez**. Em cada etapa a IA:
+1. diz o que precisa;
+2. espera os documentos;
+3. lê e preenche;
+4. pergunta só o que faltar;
+5. confirma e passa para a próxima.
+
+Em qualquer etapa o corretor pode responder **"mando depois"**. A etapa fica pendente, entra no resumo ("Faltam: documentos do proprietário") e o processo segue. Ele pode voltar a qualquer momento ("agora vou mandar os do proprietário").
+
+1. **Locatário(s).** "Mande os documentos do locatário (RG ou CNH, comprovante de renda e de residência). Pode mandar tudo de uma vez e dizer *pronto*."
+   - Lê, preenche e pergunta o que faltar (estado civil, profissão etc.).
+   - Pergunta se há outro locatário (1. Sim 2. Não). Se houver, repete a etapa para ele e depois pergunta o principal e a porcentagem de cada um.
+2. **Proprietário.**
+   - Se o imóvel já tem proprietário com os dados completos, mostra e pede confirmação (1. Está certo 2. Corrigir).
+   - Se não tem: "Mande os documentos do proprietário" (RG/CNH ou cartão CNPJ, mais os dados para o repasse: banco ou Pix).
+3. **Garantia: escolha com opções.**
+   > Qual vai ser a garantia?
+   > 1. Fiador  2. Seguro-fiança  3. Caução  4. Título de capitalização  5. Sem garantia
+
+   Aparecem só as opções aceitas pelas integrações da conta. Com a Superlógica, entram também "Caucionante", "Cessão fiduciária" e "Conta garantia", depois das principais.
+   - **Fiador → é a única garantia que exige documentos.** "Mande os documentos do fiador (RG ou CNH, comprovante de renda e de residência e a matrícula do imóvel dele)." Lê, preenche e pergunta o que faltar.
+     - Fiador casado → documentos do cônjuge, se a opção do checklist estiver ligada.
+     - Depois pergunta se há outro fiador (1. Sim 2. Não).
+   - **Seguro-fiança → sem documentos obrigatórios.** Pergunta seguradora, número da apólice, início e fim da vigência, valor e parcelas. Se o corretor mandar a apólice, a IA lê e só confirma.
+   - **Caução → sem documentos obrigatórios.** Pergunta o tipo (dinheiro, veículo, imóvel, carta-fiança, outro), o valor, quem guarda (imobiliária ou proprietário) e a vigência. Comprovante opcional.
+   - **Título de capitalização → sem documentos obrigatórios.** Pergunta número, valor, vigência e emissora. Comprovante opcional.
+   - **Sem garantia →** segue direto.
+4. **Dados do contrato.** Pergunta em grupos de até 3, com padrões marcados:
+   - início, prazo (padrão 30 meses), aluguel (vem do imóvel; pede confirmação);
+   - dia de vencimento, índice de reajuste (opções), condomínio e IPTU (já vêm do imóvel);
+   - e os campos que as integrações exigirem.
+   - Se a proposta ou ficha já foi enviada, a maior parte vem dela, e a IA só confirma.
+5. **Resumo e envio.** Mostra o resumo por parte (locatário, proprietário, garantia, contrato), o que está pendente ("mando depois") e o que vai para cada sistema. Pergunta: "1. Enviar  2. Corrigir algo  3. Salvar e continuar depois".
+
+**Regras da etapa:**
+- **Documento fora de ordem** (o RG do fiador chega na etapa do locatário, por exemplo): a IA identifica pelo conteúdo e pela legenda, guarda na pessoa e no papel certos e avisa ("Esse parece ser do fiador, guardei para a etapa da garantia"). Na dúvida, pergunta de quem é, com opções (6.3).
+- A garantia escolhida pode ser trocada depois ("mudar garantia para seguro-fiança"). Os dados da anterior ficam guardados até o envio, sem ir para os sistemas.
+- Sem lembrete automático incômodo: um aviso por dia, no máximo, sobre os processos com etapas pendentes, e só se o corretor ligar essa opção.
+- Teste de conversa: o roteiro inteiro com cada uma das 5 garantias, uma etapa "mando depois" retomada no fim e um documento fora de ordem.
