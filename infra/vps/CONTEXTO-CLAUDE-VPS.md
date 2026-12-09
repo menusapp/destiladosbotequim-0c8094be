@@ -112,6 +112,15 @@ No BrokerBeetle, os specs ficam copiados em `/opt/sistemas/brokerbeetle/docs-spe
 
 ## 7. Situação atual (09/12/2026) e fila de trabalho
 
+**Atenção:** esta lista foi escrita por quem preparou os prompts, sem ver a VPS. Parte deles **pode já ter sido rodada** pelo Gustavo nas sessões tmux (Superlógica, revisão do Destilado, auditoria, modo teste). **Antes de mandar qualquer prompt, confira se já foi feito:**
+- `git log` do sistema;
+- os arquivos em `docs-specs/`;
+- `AUDITORIA.md`;
+- `~/revisao-destilado/`;
+- a tela e o histórico da sessão tmux.
+
+No check-up, diga para cada item: **feito** (commit), **em andamento** ou **não começou**.
+
 ### BrokerBeetle, prioridade nesta ordem
 1. **`PROMPT-IA-LIVRE.md` (urgente).** Toda mensagem, de texto ou áudio, deve passar por um agente com ferramentas.
    - Hoje, "quero fazer um processo para locação" por áudio caiu na busca por palavra-chave e respondeu "não encontrei nada disso".
